@@ -1,13 +1,56 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+/* Plugins */
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Class based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-one: #f4f1de;
+  --color-two: #e07a5f;
+  --color-three: #3d405b;
+  --color-four: #81b29a;
+  --color-five: #f2cc8f;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/*----COMPONENTS-----*/
+
+@layer components {
+  .btn {
+    @apply bg-two text-three font-bold py-2 px-8 cursor-pointer rounded-md hover:opacity-90 hover:scale-[105%];
+  }
+}
+
+/*----Utilities-----*/
+
+@layer utilities {
+  @keyframes typewriter {
+    0% {
+      width: 0ch;
+    }
+    100% {
+      width: 17.5ch;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      border-color: transparent;
+    }
+    50% {
+      border-color: currentColor;
+    }
+  }
+
+  .animate-typewriter {
+    font-size: 1.6rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid;
+    animation: typewriter 2s steps(17) 1s 1 normal both,
+      blink 0.75s step-end infinite;
+  }
 }
